@@ -198,6 +198,8 @@ Releases are archived on Zenodo. Cite the concept DOI
 always resolves to the latest version; structured metadata is in
 [CITATION.cff](https://github.com/mohammadi-hadi/calikit/blob/main/CITATION.cff).
 
+Written by [Hadi Mohammadi](https://mohammadi.cv).
+
 ## License
 
 MIT: see [LICENSE](https://github.com/mohammadi-hadi/calikit/blob/main/LICENSE).
