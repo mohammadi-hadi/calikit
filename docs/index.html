@@ -120,14 +120,14 @@
   </header>
   <p class="lede">
     Paste model predictions with outcomes and see whether the stated
-    probabilities can be trusted — reliability diagram, ECE, Brier score, and
+    probabilities can be trusted: reliability diagram, ECE, Brier score and
     a significance test, computed entirely in your browser. Same formulas as
     the <a href="https://github.com/mohammadi-hadi/calikit">calikit</a> Python
     package: <code class="pill">pip install calikit</code>
   </p>
 
   <div class="panel">
-    <label for="data">JSONL — one prediction per line, e.g. <code>{"p": 0.83, "y": 1}</code></label>
+    <label for="data">JSONL, one prediction per line, e.g. <code>{"p": 0.83, "y": 1}</code></label>
     <textarea id="data" spellcheck="false"></textarea>
     <div class="controls">
       <div><label for="probKey">probability field</label><input id="probKey" value="p"></div>
@@ -372,7 +372,7 @@ function parseInput() {
       p = (p - rescale[0]) / (rescale[1] - rescale[0]);
     }
     if (p < 0 || p > 1)
-      throw new Error("line " + (idx + 1) + ": probability " + p + " outside [0, 1] — scores on another scale? set rescale");
+      throw new Error("line " + (idx + 1) + ": probability " + p + " outside [0, 1]. Scores on another scale? Set rescale.");
     probs.push(p); labels.push(y);
   });
   if (!probs.length) throw new Error("no records found");
@@ -430,7 +430,7 @@ function run() {
     v.textContent = sig ? "Miscalibration is statistically significant." : "No significant miscalibration detected.";
     v.className = "verdict " + (sig ? "sig" : "ok");
     document.getElementById("verdictDetail").textContent = sig
-      ? " Stated confidence is off by " + fmt(e * 100, 1) + " points on average — more than sampling noise explains (p " + (sp.p < 0.0001 ? "< 0.0001" : "= " + fmt(sp.p)) + ")."
+      ? " Stated confidence is off by " + fmt(e * 100, 1) + " points on average, more than sampling noise explains (p\u00a0" + (sp.p < 0.0001 ? "<\u00a00.0001" : "=\u00a0" + fmt(sp.p)) + ")."
       : " The gaps in the diagram are within what sampling noise produces at n = " + probs.length + " (p = " + fmt(sp.p) + ").";
     document.getElementById("tN").textContent = probs.length;
     document.getElementById("tBase").textContent = "base rate " + fmt(base * 100, 1) + "%";

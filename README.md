@@ -13,7 +13,7 @@
 </div>
 
 A model that says "90%" should be right 9 times out of 10. Most aren't:
-modern classifiers — and LLM judges scoring on a 1–10 scale — are routinely
+modern classifiers (and LLM judges scoring on a 1–10 scale) are routinely
 over-confident, and accuracy alone never shows it. calikit reads a JSONL file
 of predictions and outcomes and answers three questions: how miscalibrated is
 the model, is that miscalibration statistically significant or just sampling
@@ -45,7 +45,7 @@ verdict: miscalibration is significant at the 95% level
 
 Reading the report:
 
-- **Brier** and **log loss** are proper scoring rules — the headline numbers.
+- **Brier** and **log loss** are proper scoring rules: the headline numbers.
   The bracketed interval is a bootstrap CI; the base-rate Brier is what a
   model with no skill at all would score.
 - **ECE** is the intuitive one: on average, stated confidence is 12.9 points
@@ -57,8 +57,8 @@ Reading the report:
   (the part recalibration can remove), resolution (real discrimination), and
   uncertainty (the base rate's floor).
 
-Add `--svg reliability.svg` to get a publication-ready reliability diagram —
-this one is generated from the example data:
+Add `--svg reliability.svg` to get a publication-ready reliability diagram.
+This one is generated from the example data:
 
 ![Reliability diagram for the example predictions](https://raw.githubusercontent.com/mohammadi-hadi/calikit/main/examples/reliability.svg)
 
@@ -78,7 +78,7 @@ wrote mapping to mapping.json
 
 T = 2.06 means the model's logits were about twice as sharp as the evidence
 allowed. Three mappings are available: `temperature` (one parameter, hard to
-overfit — the default), `platt` (adds a bias term), and `isotonic`
+overfit, the default), `platt` (adds a bias term), and `isotonic`
 (non-parametric, needs more data). Fit on one split and score on another with
 `--eval`.
 
@@ -112,7 +112,7 @@ verdict: miscalibration is significant at the 95% level
 ```
 
 Note the log loss: 1.64 against a 0.25-Brier baseline. A judge that says
-10/10 and is wrong pays the maximum penalty — that is what over-confidence
+10/10 and is wrong pays the maximum penalty. That is what over-confidence
 costs when you use judge scores as probabilities downstream.
 
 ## Data format
@@ -151,7 +151,7 @@ calibrated = mapping.apply(probs)
 | How far off are the probabilities? | ECE / MCE over equal-mass or equal-width bins, with bootstrap CIs |
 | Is it real or sampling noise? | Spiegelhalter's Z test |
 | How good are the predictions overall? | Brier score with Murphy decomposition, log loss, AUC |
-| How do I fix it? | Temperature scaling, Platt scaling, isotonic regression (PAVA) — all hand-rolled, no scipy |
+| How do I fix it? | Temperature scaling, Platt scaling, isotonic regression (PAVA). All hand-rolled, no scipy |
 | What does it look like? | Reliability diagram as standalone SVG |
 
 Proper scoring rules (Brier, log loss) are the primary numbers; ECE is
@@ -163,7 +163,7 @@ reported because it is interpretable, with a CI because it is noisy.
   with a CI and why Brier/log loss are the headline metrics.
 - Binary outcomes only for now (multiclass via one-vs-rest is on the
   roadmap).
-- In-sample fit numbers are optimistic — `fit` says so, and `--eval` exists
+- In-sample fit numbers are optimistic: `fit` says so, and `--eval` exists
   for a reason. Isotonic regression in particular can overfit small samples.
 - Calibration is not discrimination: a model can be perfectly calibrated and
   useless. That's what the AUC and resolution lines are for.
@@ -200,4 +200,4 @@ always resolves to the latest version; structured metadata is in
 
 ## License
 
-MIT — see [LICENSE](https://github.com/mohammadi-hadi/calikit/blob/main/LICENSE).
+MIT: see [LICENSE](https://github.com/mohammadi-hadi/calikit/blob/main/LICENSE).
